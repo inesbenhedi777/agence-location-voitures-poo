@@ -9,16 +9,20 @@ public class Vehicule {
     private boolean disponible = true;
 
     public Vehicule(String immatriculation, String marque, String modele, Gamme gamme) {
-        if (immatriculation == null || immatriculation.isBlank()) {
-            throw new IllegalArgumentException("L'immatriculation est obligatoire");
-        }
+        this.immatriculation = exiger(immatriculation, "L'immatriculation");
+        this.marque = exiger(marque, "La marque");
+        this.modele = exiger(modele, "Le modele");
         if (gamme == null) {
             throw new IllegalArgumentException("La gamme est obligatoire");
         }
-        this.immatriculation = immatriculation;
-        this.marque = marque;
-        this.modele = modele;
         this.gamme = gamme;
+    }
+
+    private static String exiger(String valeur, String champ) {
+        if (valeur == null || valeur.isBlank()) {
+            throw new IllegalArgumentException(champ + " est obligatoire");
+        }
+        return valeur;
     }
 
     public String getImmatriculation() { return immatriculation; }
