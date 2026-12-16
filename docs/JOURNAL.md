@@ -1,12 +1,25 @@
 # Journal de bord
 
-Pour chaque choix : le problème rencontré, la solution, pourquoi, et ce que ça coûte.
+Pour chaque choix, on explique : le problème rencontré, la solution choisie, pourquoi on l'a choisie et ce que cela coûte.
 
-## Étape 1 : modèle et enregistrement d'un véhicule
+## Étape 1 : Modèle et enregistrement d'un véhicule
 
-### Commit 2 : feat : Vehicule
-- **Problème :** empêcher qu'un véhicule invalide existe (immatriculation vide, gamme absente)
-- **Solution :** validation dans le constructeur, et champs final sauf disponible avec une petite méthode privée `exiger` pour ne pas répéter les if.
-- **Pourquoi :** un Vehicule incohérent ne peut jamais être créé, donc aucune autre classe n'a besoin de re-vérifier. Seul l'état qui change vraiment (disponible) est modifiable.
-  final signifie que la valeur ne pourra plus changer après sa première affectation (une voiture Clio restera Clio ne peut pas devenir BMW!)
-- **Coût :** constructeur plus long et ``IllegalArgumentException`` à prévoir chez l'appelant.
+### Commit 3 : feat : Vehicule avec validation et tests
+
+- **Problème :** empêcher la création d'un véhicule avec des informations obligatoires manquantes, comme une immatriculation vide, une marque absente, un modèle vide ou une gamme inexistante.
+
+- **Solution :** ajouter des vérifications dans le constructeur. Pour éviter de répéter plusieurs fois les mêmes conditions `if`, on a créé une méthode `exiger()` qui vérifie qu'une information n'est ni vide ni `null`.
+
+- **Explication de la méthode `exiger()` :**
+  - Elle reçoit deux informations : la valeur à vérifier et le nom du champ.
+  - Si la valeur est vide ou `null`, elle déclenche une erreur (`IllegalArgumentException`). Sinon, elle retourne la valeur.
+
+  Exemple : `exiger(marque, "La marque")` vérifie que la marque est bien renseignée.
+
+- **Pourquoi ?**
+  - Pour empêcher la création de véhicules avec des informations incorrectes.
+  - Pour éviter de répéter les mêmes vérifications dans le code.
+  - Les attributs `immatriculation`, `marque`, `modele` et `gamme` sont déclarés `final`, car leurs valeurs ne doivent pas changer après la création du véhicule. Par exemple, une Renault Clio ne devient pas une BMW après sa création.
+  - En revanche, `disponible` n'est pas `final`, car sa valeur change lorsqu'un véhicule est loué ou rendu.
+
+- **Coût :** le constructeur contient plus de vérifications et le programme peut déclencher une `IllegalArgumentException` si les informations fournies sont incorrectes. La classe qui crée le véhicule doit donc prévoir la gestion de cette erreur.
