@@ -29,3 +29,9 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Solution :** une classe simple, avec des champs `private final` et une validation du nom dans le constructeur.
 - **Pourquoi :** même principe que `Vehicule` (un objet invalide ne peut pas exister), avec uniquement ce qui a été vu en cours. Pas de setter, car aucun de nos 4 cas d'usage ne modifie un client.
 - **Coût :** il faut écrire les getters à la main. Si la modification d'un client devenait un besoin, on ajouterait un setter validé (changement local à `Client`).
+
+### Commit 7 : feat : exception VehiculeDejaEnregistreException
+- **Problème :** comment signaler qu'une immatriculation existe déjà ?
+- **Solution :** une exception métier vérifiée plutôt que `return false`.
+- **Pourquoi :** le message est clair, et le compilateur oblige l'appelant à la traiter, alors qu'un `false` peut être ignoré sans que rien ne se passe.
+- **Coût :** il faut écrire `throws` ou un `try/catch` chez l'appelant.
