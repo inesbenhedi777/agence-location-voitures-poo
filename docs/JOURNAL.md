@@ -35,3 +35,9 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Solution :** une exception métier vérifiée plutôt que `return false`.
 - **Pourquoi :** le message est clair, et le compilateur oblige l'appelant à la traiter, alors qu'un `false` peut être ignoré sans que rien ne se passe.
 - **Coût :** il faut écrire `throws` ou un `try/catch` chez l'appelant.
+
+### Commit 8 : feat : enregistrer un vehicule avec tests
+- **Problème :** détecter vite un doublon et retrouver un véhicule par son immatriculation.
+- **Solution :** une `Map` dont la clé est l'immatriculation, déclarée par son interface.
+- **Pourquoi :** `containsKey` est immédiat et le code reste très simple. Les deux tests prouvent l'ajout et le refus du doublon (le second vérifie aussi que l'état n'a pas changé).
+- **Coût :** données en mémoire seulement. 
