@@ -41,3 +41,11 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Solution :** une `Map` dont la clé est l'immatriculation, déclarée par son interface.
 - **Pourquoi :** `containsKey` est immédiat et le code reste très simple. Les deux tests prouvent l'ajout et le refus du doublon (le second vérifie aussi que l'état n'a pas changé).
 - **Coût :** données en mémoire seulement. 
+
+## Étape 2 : Louer et restituer, version naïve
+
+### Commit 9 : feat : exceptions de la location
+- **Problème :** louer ou restituer peut échouer de trois façons différentes : le véhicule n'existe pas, il est déjà loué, ou il n'est pas en cours de location (on le restitue alors qu'il est déjà disponible).
+- **Solution :** trois exceptions métier vérifiées : `VehiculeIntrouvableException`, `VehiculeIndisponibleException` et `VehiculeNonLoueException`, sur le même modèle que `VehiculeDejaEnregistreException`.
+- **Pourquoi :** chaque erreur a son propre type et son propre message. L'appelant peut réagir différemment à chacune (par exemple proposer un autre véhicule si le premier est indisponible). Même raisonnement qu'à l'étape 1 : impossible d'ignorer l'erreur, contrairement à un `false`.
+- **Coût :** trois petites classes de plus, et des `throws` dans les signatures de `louer` et `restituer`.
