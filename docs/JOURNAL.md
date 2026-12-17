@@ -23,3 +23,9 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
   - En revanche, `disponible` n'est pas `final`, car sa valeur change lorsqu'un véhicule est loué ou rendu.
 
 - **Coût :** le constructeur contient plus de vérifications et le programme peut déclencher une `IllegalArgumentException` si les informations fournies sont incorrectes. La classe qui crée le véhicule doit donc prévoir la gestion de cette erreur.
+
+### Commit 6 : feat : classe Client avec tests
+- **Problème :** un client doit toujours avoir un nom valide, et ne change pas dans notre périmètre.
+- **Solution :** une classe simple, avec des champs `private final` et une validation du nom dans le constructeur.
+- **Pourquoi :** même principe que `Vehicule` (un objet invalide ne peut pas exister), avec uniquement ce qui a été vu en cours. Pas de setter, car aucun de nos 4 cas d'usage ne modifie un client.
+- **Coût :** il faut écrire les getters à la main. Si la modification d'un client devenait un besoin, on ajouterait un setter validé (changement local à `Client`).
