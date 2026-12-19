@@ -49,3 +49,9 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Solution :** trois exceptions métier vérifiées : `VehiculeIntrouvableException`, `VehiculeIndisponibleException` et `VehiculeNonLoueException`, sur le même modèle que `VehiculeDejaEnregistreException`.
 - **Pourquoi :** chaque erreur a son propre type et son propre message. L'appelant peut réagir différemment à chacune (par exemple proposer un autre véhicule si le premier est indisponible). Même raisonnement qu'à l'étape 1 : impossible d'ignorer l'erreur, contrairement à un `false`.
 - **Coût :** trois petites classes de plus, et des `throws` dans les signatures de `louer` et `restituer`.
+
+### Commit 10 : enum OptionAssurance
+- **Problème :** représenter les options d'assurance choisies pour une location, sans risque de faute de frappe.
+- **Solution :** une énumération (même raisonnement que `Gamme`).
+- **Pourquoi :** les valeurs sont fixes et vérifiées à la compilation, et une location pourra en cumuler plusieurs.
+- **Coût :** ajouter une assurance demande de modifier l'énumération, et aussi le calcul du prix (voir commit 13).
