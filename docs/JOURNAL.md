@@ -60,4 +60,11 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Problème :** une location relie un client, un véhicule, une date, une durée et des assurances, et ne doit jamais exister avec des données invalides.
 - **Solution :** une classe immuable, avec validation dans le constructeur (même principe que `Vehicule`) et copie défensive du `Set` d'options.
 - **Pourquoi :** une `Location` invalide ne peut pas exister, et personne ne peut modifier ses options de l'extérieur (la copie protège l'objet).
-- **Coût :** un constructeur à **6 paramètres**, pénible à écrire et facile à mélanger (l'ordre `client, vehicule` compte). À l'étape 5, on le remplacera par un Builder.
+- **Coût :** un constructeur à **6 paramètres**, pénible à écrire et facile à mélanger (l'ordre `client, vehicule` compte)
+
+
+### Commit 12 : louer un vehicule 
+- **Problème :** louer un véhicule seulement s'il existe et s'il est disponible, sans jamais le bloquer par erreur.
+- **Solution :** `louer` cherche le véhicule (exception `VehiculeIntrouvable`), vérifie la disponibilité (exception `VehiculeIndisponible`), crée la `Location` **avant** de marquer le véhicule loué.
+- **Pourquoi :** si les données sont invalides (durée de 0 jour), la création de la `Location` échoue et le véhicule reste disponible. Un test le prouve. Les locations en cours sont rangées par immatriculation dans une `Map`.
+- **Coût :** `Agence` fait de plus en plus de choses (enregistrer, louer, bientôt facturer). 
