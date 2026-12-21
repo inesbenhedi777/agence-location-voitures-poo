@@ -77,3 +77,9 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Pourquoi :** c'est le pattern **Strategy** : chaque règle de calcul devient un objet interchangeable derrière la même interface. L'interface est annotée `@FunctionalInterface` (une seule méthode), ce qui permettra d'écrire un tarif factice en lambda dans les tests.
 - **Coût :** une classe par variante de tarif.
 
+### Commit 14 : feat : TarifStandard et TarifLuxe avec tests
+- **Problème :** les deux autres gammes ont une réduction qui dépend de la durée (Standard : −10 % dès 7 jours ; Luxe : −15 % dès 5 jours).
+- **Solution :** deux classes, `TarifStandard` et `TarifLuxe`, qui implémentent `PolitiqueTarif`. Le prix par jour, le seuil et le coefficient de réduction sont des constantes `private static final` de chaque classe. Les trois tests demandés (120, 441, 637,5) sont complétés par deux tests aux limites : Standard à 6 jours (420, pas de réduction) et Luxe à 4 jours (600).
+- **Pourquoi :** les tests aux limites vérifient le « dès 7 jours » et le « dès 5 jours » : une erreur `>` au lieu de `>=` serait détectée. Chaque règle de prix est maintenant isolée et testable sans aucune `Agence`, aucun `Client`, aucun `Vehicule`.
+- **Coût :** les classes `TarifStandard` et `TarifLuxe` se ressemblent (même structure, seules les constantes changent). On accepte cette petite duplication pour garder deux classes très simples. Une classe mère commune serait possible, mais ajouterait de l'héritage pour peu de gain.
+
