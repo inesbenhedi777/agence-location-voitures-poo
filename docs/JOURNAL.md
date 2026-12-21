@@ -68,3 +68,12 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Solution :** `louer` cherche le véhicule (exception `VehiculeIntrouvable`), vérifie la disponibilité (exception `VehiculeIndisponible`), crée la `Location` **avant** de marquer le véhicule loué.
 - **Pourquoi :** si les données sont invalides (durée de 0 jour), la création de la `Location` échoue et le véhicule reste disponible. Un test le prouve. Les locations en cours sont rangées par immatriculation dans une `Map`.
 - **Coût :** `Agence` fait de plus en plus de choses (enregistrer, louer, bientôt facturer). 
+
+## Étape 3 : Strategy, tarifs par gamme et durée
+
+### Commit 13 : feat : interface PolitiqueTarif et TarifEconomique
+- **Problème :** le `switch` de `Facturation` mélange les règles de prix de toutes les gammes. Chaque nouvelle gamme oblige à le modifier (OCP).
+- **Solution :** une interface `PolitiqueTarif` avec une seule méthode `calculer(int nbJours)`, et une première classe `TarifEconomique` qui l'implémente (40 par jour, aucune réduction). On ne touche pas encore à `Facturation` : le code qui marche reste intact pendant qu'on prépare le remplacement.
+- **Pourquoi :** c'est le pattern **Strategy** : chaque règle de calcul devient un objet interchangeable derrière la même interface. L'interface est annotée `@FunctionalInterface` (une seule méthode), ce qui permettra d'écrire un tarif factice en lambda dans les tests.
+- **Coût :** une classe par variante de tarif.
+
