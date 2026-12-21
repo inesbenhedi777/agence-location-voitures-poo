@@ -2,7 +2,7 @@
 
 Pour chaque choix, on explique : le problème rencontré, la solution choisie, pourquoi on l'a choisie et ce que cela coûte.
 
-## Étape 1 : Modèle et enregistrement d'un véhicule
+## Étape 1 : Modèle méteier et enregistrement d'un véhicule dans l'Agence
 
 ### Commit 3 : feat : Vehicule avec validation et tests
 
@@ -42,7 +42,7 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Pourquoi :** `containsKey` est immédiat et le code reste très simple. Les deux tests prouvent l'ajout et le refus du doublon (le second vérifie aussi que l'état n'a pas changé).
 - **Coût :** données en mémoire seulement. 
 
-## Étape 2 : Louer et restituer, version naïve
+## Étape 2 : Louer et restituer
 
 ### Commit 9 : feat : exceptions de la location
 - **Problème :** louer ou restituer peut échouer de trois façons différentes : le véhicule n'existe pas, il est déjà loué, ou il n'est pas en cours de location (on le restitue alors qu'il est déjà disponible).
@@ -69,13 +69,16 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Pourquoi :** si les données sont invalides (durée de 0 jour), la création de la `Location` échoue et le véhicule reste disponible. Un test le prouve. Les locations en cours sont rangées par immatriculation dans une `Map`.
 - **Coût :** `Agence` fait de plus en plus de choses (enregistrer, louer, bientôt facturer). 
 
-## Étape 3 : Strategy, tarifs par gamme et durée
+
+## Étape 3 : Utilisation du pattern Strategy pour calculer les tarifs par gamme et par durée
 
 ### Commit 13 : feat : interface PolitiqueTarif et TarifEconomique
-- **Problème :** le `switch` de `Facturation` mélange les règles de prix de toutes les gammes. Chaque nouvelle gamme oblige à le modifier (OCP).
-- **Solution :** une interface `PolitiqueTarif` avec une seule méthode `calculer(int nbJours)`, et une première classe `TarifEconomique` qui l'implémente (40 par jour, aucune réduction). On ne touche pas encore à `Facturation` : le code qui marche reste intact pendant qu'on prépare le remplacement.
-- **Pourquoi :** c'est le pattern **Strategy** : chaque règle de calcul devient un objet interchangeable derrière la même interface. L'interface est annotée `@FunctionalInterface` (une seule méthode), ce qui permettra d'écrire un tarif factice en lambda dans les tests.
-- **Coût :** une classe par variante de tarif.
+
+- **Problème :** le calcul du prix nécessite un `switch` ou plusieurs `if/else` selon la gamme dans `Facturation`. Chaque nouvelle gamme oblige à modifier ce code, ce qui va à l'encontre du principe OCP.
+- **Solution :** création d'une interface `PolitiqueTarif` avec une seule méthode `calculer(int nbJours)`, ainsi qu'une première classe `TarifEconomique` qui l'implémente (40 par jour, sans réduction).
+- **Pourquoi :** c'est le pattern **Strategy** : chaque règle de calcul devient un objet interchangeable derrière la même interface. On sépare ce qui change (la règle de prix) de ce qui ne change pas (louer, restituer et facturer).
+- **Bonnes pratiques :** ségrégation des interfaces (ISP), inversion des dépendances (DIP) et ouverture à l'extension sans modification du code existant (OCP). L'annotation `@FunctionalInterface` permet également d'utiliser des expressions lambda pour les tests.
+- **Coût :** une interface et une classe par variante de tarif, au lieu d'un `switch` ou de plusieurs `if/else`.
 
 ### Commit 14 : feat : TarifStandard et TarifLuxe avec tests
 - **Problème :** les deux autres gammes ont une réduction qui dépend de la durée (Standard : −10 % dès 7 jours ; Luxe : −15 % dès 5 jours).
