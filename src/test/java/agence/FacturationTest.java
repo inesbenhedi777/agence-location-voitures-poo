@@ -55,4 +55,10 @@ class FacturationTest {
         assertThrows(IllegalStateException.class,
                 () -> sansLuxe.calculerMontant(location(Gamme.LUXE, 3, false, false, false)));
     }
+
+    @Test
+    @DisplayName("Standard 7 jours avec les trois assurances = 441 + 27 x 7 = 630")
+    void standardAvecToutesLesAssurances() {
+        assertEquals(630.0, facturation.calculerMontant(location(Gamme.STANDARD, 7, true, true, true)), DELTA);
+    }
 }

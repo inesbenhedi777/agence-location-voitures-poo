@@ -11,26 +11,24 @@ public class Facturation {
     }
 
     public double calculerMontant(Location location) {
-        int nbJours = location.getNbJours();
         Gamme gamme = location.getVehicule().getGamme();
 
-        // Prix de la location : on demande a la politique de la gamme (plus de switch)
         PolitiqueTarif politique = tarifs.get(gamme);
         if (politique == null) {
             throw new IllegalStateException("Aucun tarif defini pour la gamme " + gamme);
         }
-        double montant = politique.calculer(nbJours);
 
-        // Assurances au jour (toujours des if, on s'en occupe a l'etape 4)
+        // On part de la location de base, puis on l'enveloppe avec chaque assurance choisie
+        Facturable facturable = new LocationDeBase(politique, location.getNbJours());
         if (location.avecVol()) {
-            montant += 8.0 * nbJours;
+            facturable = new AssuranceVol(facturable);
         }
         if (location.avecBrisDeGlace()) {
-            montant += 4.0 * nbJours;
+            facturable = new AssuranceBrisDeGlace(facturable);
         }
         if (location.avecTousRisques()) {
-            montant += 15.0 * nbJours;
+            facturable = new AssuranceTousRisques(facturable);
         }
-        return montant;
+        return facturable.montant();
     }
 }
