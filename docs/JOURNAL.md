@@ -2,7 +2,7 @@
 
 Pour chaque choix, on explique : le problème rencontré, la solution choisie, pourquoi on l'a choisie et ce que cela coûte.
 
-## Étape 1 : Modèle et enregistrement d'un véhicule
+## Étape 1 : Modèle méteier et enregistrement d'un véhicule dans l'Agence
 
 ### Commit 3 : feat : Vehicule avec validation et tests
 
@@ -42,7 +42,7 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Pourquoi :** `containsKey` est immédiat et le code reste très simple. Les deux tests prouvent l'ajout et le refus du doublon (le second vérifie aussi que l'état n'a pas changé).
 - **Coût :** données en mémoire seulement. 
 
-## Étape 2 : Louer et restituer, version naïve
+## Étape 2 : Louer et restituer
 
 ### Commit 9 : feat : exceptions de la location
 - **Problème :** louer ou restituer peut échouer de trois façons différentes : le véhicule n'existe pas, il est déjà loué, ou il n'est pas en cours de location (on le restitue alors qu'il est déjà disponible).
@@ -68,3 +68,11 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Solution :** `louer` cherche le véhicule (exception `VehiculeIntrouvable`), vérifie la disponibilité (exception `VehiculeIndisponible`), crée la `Location` **avant** de marquer le véhicule loué.
 - **Pourquoi :** si les données sont invalides (durée de 0 jour), la création de la `Location` échoue et le véhicule reste disponible. Un test le prouve. Les locations en cours sont rangées par immatriculation dans une `Map`.
 - **Coût :** `Agence` fait de plus en plus de choses (enregistrer, louer, bientôt facturer). 
+
+## Etape 3 : Utilisation du pattern Strategy pour calculer les tarifs par gamme et par durée
+### Commit 15 : feat : interface PolitiqueTarif
+- **Problème :** le calcul du prix nécessite un `switch` ou bien plusieurs if/else  sur la gamme dans `Agence`. Ajouter une gamme oblige à modifier `Agence`.
+- **Solution :** une interface `PolitiqueTarif` avec une seule méthode `calculer(dureeJours)`. Chaque gamme aura sa propre classe qui l'implémente (pattern Strategy).
+- **Pourquoi :** on sépare ce qui change (la règle de prix) de ce qui ne change pas (louer, restituer, facturer).
+- **Coût :** une interface et plusieurs classes à la place d'un seul switch ou bien plusieurs if/else.
+- **Bonnes pratiques :** ségrégation des interfaces (ISP : une seule méthode), abstraction dont `Agence` dépendra (DIP), point d'extension (OCP).
