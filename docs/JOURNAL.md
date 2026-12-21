@@ -83,3 +83,9 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Pourquoi :** les tests aux limites vérifient le « dès 7 jours » et le « dès 5 jours » : une erreur `>` au lieu de `>=` serait détectée. Chaque règle de prix est maintenant isolée et testable sans aucune `Agence`, aucun `Client`, aucun `Vehicule`.
 - **Coût :** les classes `TarifStandard` et `TarifLuxe` se ressemblent (même structure, seules les constantes changent). On accepte cette petite duplication pour garder deux classes très simples. Une classe mère commune serait possible, mais ajouterait de l'héritage pour peu de gain.
 
+### Commit 15 : refactor : Facturation utilise les politiques de tarif (suppression du switch)
+- **Problème :** `Facturation` contient encore le `switch` et les prix en dur.
+- **Solution :** `Facturation` reçoit dans son constructeur une `Map<Gamme, PolitiqueTarif>` et demande le prix de base à la politique de la gamme du véhicule. Le `switch` disparaît. Si une gamme n'a pas de politique, on lève une `IllegalStateException` avec un message clair (un test le vérifie). Les quatre tests de facturation de l'étape 2 sont conservés tels quels : seule la création de `Facturation` change.
+- **Pourquoi :** c'est un vrai refactoring : le comportement ne change pas, seule la structure change. Les tests de l'étape 2, restés verts, le prouvent. `Map.copyOf` fait une copie non modifiable : personne ne peut changer les tarifs de l'extérieur après la construction. `Facturation` ne connaît que l'interface `PolitiqueTarif`, jamais `TarifLuxe` ni les autres classes concrètes.
+- **Gain :** ajouter une gamme (par exemple Utilitaire) = une nouvelle classe de tarif et une ligne dans l'assemblage. Aucune modification de `Facturation`.
+- **Coût :** il faut penser à déclarer chaque gamme dans l'assemblage : si on l'oublie, l'erreur n'arrive qu'à l'exécution (d'où l'exception et son test). Les `if` des assurances sont toujours là : c'est l'objet de l'étape 4.
