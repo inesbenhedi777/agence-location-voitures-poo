@@ -92,3 +92,9 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Pourquoi :** c'est un vrai refactoring : le comportement ne change pas, seule la structure change. Les tests de l'étape 2, restés verts, le prouvent. `Map.copyOf` fait une copie non modifiable : personne ne peut changer les tarifs de l'extérieur après la construction. `Facturation` ne connaît que l'interface `PolitiqueTarif`, jamais `TarifLuxe` ni les autres classes concrètes.
 - **Gain :** ajouter une gamme (par exemple Utilitaire) = une nouvelle classe de tarif et une ligne dans l'assemblage. Aucune modification de `Facturation`.
 - **Coût :** il faut penser à déclarer chaque gamme dans l'assemblage : si on l'oublie, l'erreur n'arrive qu'à l'exécution (d'où l'exception et son test). Les `if` des assurances sont toujours là : c'est l'objet de l'étape 4.
+
+### Commit 16 : feat : Main assemble les tarifs
+- **Problème :** quelqu'un doit décider quelle politique correspond à quelle gamme, sans que ce soit `Facturation`.
+- **Solution :** une classe `Main` qui construit la `Map<Gamme, PolitiqueTarif>` (une `EnumMap`), crée `Facturation` et `Agence`, puis déroule une petite démonstration : enregistrer, louer, restituer, afficher le montant.
+- **Pourquoi :** tous les `new` des classes concrètes sont regroupés dans un seul endroit, `Main`. Le reste du code ne dépend que d'interfaces et reste donc facile à tester et à modifier. Une `EnumMap` est une `Map` spécialisée pour les énumérations (rapide, ordre des gammes respecté).
+- **Coût :** un assemblage à maintenir à la main. Chaque nouvelle gamme demande une ligne ici. C'est un coût assumé : une seule ligne, dans un seul fichier.
