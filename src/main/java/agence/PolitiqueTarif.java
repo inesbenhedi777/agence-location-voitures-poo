@@ -1,6 +1,7 @@
 package agence;
 
+@FunctionalInterface
 public interface PolitiqueTarif {
 
-    double calculer(int dureeJours);
+    double calculer(int nbJours);
 }

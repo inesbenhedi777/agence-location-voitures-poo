@@ -69,10 +69,14 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Pourquoi :** si les données sont invalides (durée de 0 jour), la création de la `Location` échoue et le véhicule reste disponible. Un test le prouve. Les locations en cours sont rangées par immatriculation dans une `Map`.
 - **Coût :** `Agence` fait de plus en plus de choses (enregistrer, louer, bientôt facturer). 
 
-## Etape 3 : Utilisation du pattern Strategy pour calculer les tarifs par gamme et par durée
-### Commit 15 : feat : interface PolitiqueTarif
-- **Problème :** le calcul du prix nécessite un `switch` ou bien plusieurs if/else  sur la gamme dans `Agence`. Ajouter une gamme oblige à modifier `Agence`.
-- **Solution :** une interface `PolitiqueTarif` avec une seule méthode `calculer(dureeJours)`. Chaque gamme aura sa propre classe qui l'implémente (pattern Strategy).
-- **Pourquoi :** on sépare ce qui change (la règle de prix) de ce qui ne change pas (louer, restituer, facturer).
-- **Coût :** une interface et plusieurs classes à la place d'un seul switch ou bien plusieurs if/else.
-- **Bonnes pratiques :** ségrégation des interfaces (ISP : une seule méthode), abstraction dont `Agence` dépendra (DIP), point d'extension (OCP).
+
+## Étape 3 : Utilisation du pattern Strategy pour calculer les tarifs par gamme et par durée
+
+### Commit 13 : feat : interface PolitiqueTarif et TarifEconomique
+
+- **Problème :** le calcul du prix nécessite un `switch` ou plusieurs `if/else` selon la gamme dans `Facturation`. Chaque nouvelle gamme oblige à modifier ce code, ce qui va à l'encontre du principe OCP.
+- **Solution :** création d'une interface `PolitiqueTarif` avec une seule méthode `calculer(int nbJours)`, ainsi qu'une première classe `TarifEconomique` qui l'implémente (40 par jour, sans réduction).
+- **Pourquoi :** c'est le pattern **Strategy** : chaque règle de calcul devient un objet interchangeable derrière la même interface. On sépare ce qui change (la règle de prix) de ce qui ne change pas (louer, restituer et facturer).
+- **Bonnes pratiques :** ségrégation des interfaces (ISP), inversion des dépendances (DIP) et ouverture à l'extension sans modification du code existant (OCP). L'annotation `@FunctionalInterface` permet également d'utiliser des expressions lambda pour les tests.
+- **Coût :** une interface et une classe par variante de tarif, au lieu d'un `switch` ou de plusieurs `if/else`.
+
