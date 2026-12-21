@@ -98,3 +98,11 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Solution :** une classe `Main` qui construit la `Map<Gamme, PolitiqueTarif>` (une `EnumMap`), crée `Facturation` et `Agence`, puis déroule une petite démonstration : enregistrer, louer, restituer, afficher le montant.
 - **Pourquoi :** tous les `new` des classes concrètes sont regroupés dans un seul endroit, `Main`. Le reste du code ne dépend que d'interfaces et reste donc facile à tester et à modifier. Une `EnumMap` est une `Map` spécialisée pour les énumérations (rapide, ordre des gammes respecté).
 - **Coût :** un assemblage à maintenir à la main. Chaque nouvelle gamme demande une ligne ici. C'est un coût assumé : une seule ligne, dans un seul fichier.
+
+## Étape 4 : Decorator, assurances cumulables au jour
+
+### Commit 17 : feat : interface Facturable et LocationDeBase
+- **Problème :** il faut un point de départ commun pour « quelque chose qui a un montant », afin que les assurances puissent venir s'ajouter dessus l'une après l'autre.
+- **Solution :** une interface `Facturable` avec deux méthodes, `montant()` et `nbJours()`, et une classe `LocationDeBase` qui calcule le montant avec une `PolitiqueTarif` (sans aucune assurance). `nbJours()` est dans l'interface car chaque assurance facture « par jour » : elle doit pouvoir lire la durée de l'objet qu'elle enveloppe.
+- **Pourquoi :** c'est la base du pattern **Decorator** : l'objet de base et les décorateurs (étape suivante) partagent la même interface, donc on peut les empiler sans que le code appelant s'en préoccupe. Le test avec une lambda (`nbJours -> 10.0 * nbJours`) montre au passage la souplesse de `Strategy`.
+- **Coût :** une interface et une classe de plus. Pour l'instant `LocationDeBase` n'est pas encore utilisée par `Facturation`.
