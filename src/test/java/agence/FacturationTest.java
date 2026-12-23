@@ -22,7 +22,14 @@ class FacturationTest {
 
     private Location location(Gamme gamme, int nbJours, Set<OptionAssurance> options) {
         Vehicule v = new Vehicule("AB-123-CD", "Marque", "Modele", gamme);
-        return new Location(1, client, v, LocalDate.of(2026, 12, 20), nbJours, options);
+        return Location.builder()
+                .idLocation(1)
+                .client(client)
+                .vehicule(v)
+                .dateDebut(LocalDate.of(2026, 12, 20))
+                .dureeJours(nbJours)
+                .options(options)
+                .build();
     }
 
     @Test

@@ -161,3 +161,8 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Pourquoi :** l'ordre des paramètres ne compte plus, et le code se lit comme une phrase. Les 7 tests de `louer` et `restituer` passent sans modification : le comportement est identique.
 - **Coût :** le code est plus long (7 lignes au lieu d'une), mais plus clair.
 - **Bonnes pratiques :** refactoring sans changer le comportement.
+
+### Commit 26 : les tests creent les Location avec le Builder
+- **Problème :** `LocationTest` répétait le constructeur à 6 paramètres dans 7 appels, avec des `null` ou des valeurs en dur difficiles à relire.
+- **Solution :** une méthode d'aide `locationValide()` renvoie un builder déjà rempli avec des valeurs correctes. Chaque test ne modifie que le champ qu'il vérifie (`.dureeJours(0)`, `.client(null)`).
+
