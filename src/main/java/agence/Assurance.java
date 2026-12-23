@@ -1,9 +1,5 @@
 package agence;
 
-/**
- * Decorateur : une assurance enveloppe un Facturable et ajoute
- * son prix par jour au montant de ce qu'elle enveloppe.
- */
 public abstract class Assurance implements Facturable {
 
     private final Facturable enveloppe;
@@ -15,7 +11,6 @@ public abstract class Assurance implements Facturable {
         this.enveloppe = enveloppe;
     }
 
-    /** Prix de cette assurance pour un jour. */
     protected abstract double prixParJour();
 
     @Override

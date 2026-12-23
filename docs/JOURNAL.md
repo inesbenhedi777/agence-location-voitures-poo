@@ -154,3 +154,10 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Pourquoi :** l'appel nomme chaque valeur (`.dureeJours(3)`), on ne peut plus inverser deux paramètres sans le voir. La validation reste dans le constructeur de `Location` : `build()` la déclenche, donc il n'y a qu'un seul endroit où les règles sont écrites.
 - **Coût :** une classe interne de plus (une quarantaine de lignes) pour construire un seul objet.
 - **Bonnes pratiques :** interface fluide (lisibilité), valeur par défaut sûre (aucune assurance), validation centralisée (une seule source de vérité).
+
+### Commit 25 : Agence.louer utilise le Builder
+- **Problème :** `Agence.louer` appelait le constructeur à 6 paramètres.
+- **Solution :** elle construit la `Location` avec le Builder, une valeur nommée par ligne.
+- **Pourquoi :** l'ordre des paramètres ne compte plus, et le code se lit comme une phrase. Les 7 tests de `louer` et `restituer` passent sans modification : le comportement est identique.
+- **Coût :** le code est plus long (7 lignes au lieu d'une), mais plus clair.
+- **Bonnes pratiques :** refactoring sans changer le comportement.

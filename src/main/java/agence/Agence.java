@@ -32,7 +32,14 @@ public class Agence {
         if (!vehicule.estDisponible()) {
             throw new VehiculeIndisponibleException(immatriculation);
         }
-        Location location = new Location(prochainIdLocation, client, vehicule, dateDebut, dureeJours, options);
+        Location location = Location.builder()
+                .idLocation(prochainIdLocation)
+                .client(client)
+                .vehicule(vehicule)
+                .dateDebut(dateDebut)
+                .dureeJours(dureeJours)
+                .options(options)
+                .build();
         prochainIdLocation++;
         vehicule.marquerLoue();
         locationsEnCours.put(immatriculation, location);
