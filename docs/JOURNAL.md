@@ -140,3 +140,8 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Pourquoi :** une classe de production ne doit être définie qu'une seule fois, et le code de test ne redéfinit pas celui de production.
 - **Bonnes pratiques :** pas de duplication, séparation entre code de production et code de test.
 
+### Commit 23 : tests de louer et restituer
+- **Problème :** `louer` n'avait aucun test, et `restituer` n'existait pas.
+- **Solution :** 7 tests : location réussie, véhicule inconnu, véhicule déjà loué, durée invalide, restitution réussie, véhicule non loué, véhicule inconnu à la restitution.
+- **Pourquoi :** le test « durée invalide » prouve qu'une demande erronée ne bloque pas le véhicule (la `Location` est créée avant de marquer le véhicule loué). Le test de restitution prouve que le véhicule redevient louable.
+- **Bonnes pratiques :** un comportement par test, tests indépendants (`@BeforeEach`), chaque exception métier testée.
