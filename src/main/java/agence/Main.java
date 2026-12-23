@@ -1,7 +1,9 @@
 package agence;
 
+import java.time.LocalDate;
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.Set;
 
 public class Main {
 
@@ -22,18 +24,19 @@ public class Main {
         Client client = new Client(1, "Ali");
 
 
-        agence.louer(client, "AB-123-CD", 3, true, true, false);
+        agence.louer(client, "AB-123-CD", LocalDate.of(2026, 12, 20), 3,
+                Set.of(OptionAssurance.VOL, OptionAssurance.BRIS_DE_GLACE));
         afficher(facturation, agence.restituer("AB-123-CD"));
 
-       
-        agence.louer(client, "EF-456-GH", 7, false, false, true);
+        agence.louer(client, "EF-456-GH", LocalDate.of(2026, 12, 20), 7,
+                Set.of(OptionAssurance.TOUS_RISQUES));
         afficher(facturation, agence.restituer("EF-456-GH"));
     }
 
     private static void afficher(Facturation facturation, Location location) {
         System.out.println("Location de " + location.getClient().getNom()
                 + " : " + location.getVehicule().getMarque() + " " + location.getVehicule().getModele()
-                + " pendant " + location.getNbJours() + " jours");
+                + " pendant " + location.getDureeJours() + " jours");
         System.out.println("Montant : " + facturation.calculerMontant(location) + " DT");
     }
 }

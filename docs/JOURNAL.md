@@ -124,5 +124,12 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Problème :** `restituer` était annoncée par le README et appelée par `Main`, mais on a oublié de l'écrire.
 - **Solution :** `restituer(immatriculation)` retire la location en cours, libère le véhicule et la renvoie pour la facturation.
 - **Pourquoi :** si le véhicule est inconnu ou n'est pas loué, on lève une exception avant toute modification (un `remove` sur une clé absente ne change rien), donc l'état reste cohérent.
-- **Coût :** `Agence` ne facture pas : c'est `Facturation` qui calcule le prix, à partir de la location renvoyée.
+- **Coût :** `Agence` ne fa cture pas : c'est `Facturation` qui calcule le prix, à partir de la location renvoyée.
 - **Bonnes pratiques :** responsabilité unique (`Agence` gère l'état, `Facturation` gère les prix), une exception distincte par cause.
+
+### Commit 21 : Facturation et Main utilisent la Location de reference
+- **Problème :** après la fusion, deux modèles de `Location` coexistaient : le dépôt avait la durée et un `Set` d'options, mais `Facturation` et `Main` attendaient des booléens (`avecVol()`...). Le projet ne compilait plus.
+- **Solution :** on garde un seul modèle, celui de `Location` (durée et `Set<OptionAssurance>`), et on adapte `Facturation` et `Main`.
+- **Pourquoi :** avec un `Set`, ajouter une assurance n'oblige plus à ajouter une méthode `avecX()` dans `Location`. Il y a une seule source de vérité.
+- **Coût :** `Facturation` garde un `if` par assurance. On les remplacera lors du refactoring du Decorator.
+- **Bonnes pratiques :** un seul modèle de données (pas de doublon), `Location` n'a plus une méthode par assurance (OCP).
