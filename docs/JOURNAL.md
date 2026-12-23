@@ -133,3 +133,10 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Pourquoi :** avec un `Set`, ajouter une assurance n'oblige plus à ajouter une méthode `avecX()` dans `Location`. Il y a une seule source de vérité.
 - **Coût :** `Facturation` garde un `if` par assurance. On les remplacera lors du refactoring du Decorator.
 - **Bonnes pratiques :** un seul modèle de données (pas de doublon), `Location` n'a plus une méthode par assurance (OCP).
+
+### Commit 22 : suppression des exceptions dupliquees
+- **Problème :** trois exceptions existaient à la fois dans `src/main` et dans `src/test` (ajoutées par erreur dans les tests), avec même un message différent pour `VehiculeIndisponibleException`. Résultat : erreur « duplicate class » à la compilation.
+- **Solution :** on supprime les copies de `src/test`.
+- **Pourquoi :** une classe de production ne doit être définie qu'une seule fois, et le code de test ne redéfinit pas celui de production.
+- **Bonnes pratiques :** pas de duplication, séparation entre code de production et code de test.
+
