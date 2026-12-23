@@ -13,7 +13,7 @@ public class Location {
     private final int dureeJours;
     private final Set<OptionAssurance> options;
 
-    public Location(int idLocation, Client client, Vehicule vehicule, LocalDate dateDebut,
+    private Location(int idLocation, Client client, Vehicule vehicule, LocalDate dateDebut,
                     int dureeJours, Set<OptionAssurance> options) {
         if (client == null || vehicule == null || dateDebut == null || options == null) {
             throw new IllegalArgumentException("Client, vehicule, date de debut et options sont obligatoires");

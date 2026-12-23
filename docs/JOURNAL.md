@@ -166,3 +166,9 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Problème :** `LocationTest` répétait le constructeur à 6 paramètres dans 7 appels, avec des `null` ou des valeurs en dur difficiles à relire.
 - **Solution :** une méthode d'aide `locationValide()` renvoie un builder déjà rempli avec des valeurs correctes. Chaque test ne modifie que le champ qu'il vérifie (`.dureeJours(0)`, `.client(null)`).
 
+### Commit 30 : constructeur de Location prive
+- **Problème :** tant que le constructeur est public, rien n'empêche de contourner le Builder, et les deux manières de créer une `Location` coexistent.
+- **Solution :** le constructeur devient `private`. Seul le Builder (classe interne) peut l'appeler.
+- **Pourquoi :** il n'y a plus qu'une seule façon de créer une location, donc une seule façon lisible. Une `Location` reste forcément valide, car la validation est dans ce constructeur.
+- **Coût :** on ne peut plus écrire `new Location(...)` : il faut passer par `Location.builder()`.
+- **Bonnes pratiques :** encapsulation (le constructeur n'est plus exposé), une seule façon de faire les choses, immutabilité conservée (champs `final`).
