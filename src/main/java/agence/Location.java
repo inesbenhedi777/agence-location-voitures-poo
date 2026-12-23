@@ -29,10 +29,60 @@ public class Location {
         this.options = new HashSet<>(options);
     }
 
+    public static Builder builder() {
+        return new Builder();
+    }
+
     public int getIdLocation() { return idLocation; }
     public Client getClient() { return client; }
     public Vehicule getVehicule() { return vehicule; }
     public LocalDate getDateDebut() { return dateDebut; }
     public int getDureeJours() { return dureeJours; }
     public Set<OptionAssurance> getOptions() { return new HashSet<>(options); }
+
+
+
+    public static class Builder {
+
+        private int idLocation;
+        private Client client;
+        private Vehicule vehicule;
+        private LocalDate dateDebut;
+        private int dureeJours;
+        private Set<OptionAssurance> options = Set.of();
+
+        public Builder idLocation(int idLocation) {
+            this.idLocation = idLocation;
+            return this;
+        }
+
+        public Builder client(Client client) {
+            this.client = client;
+            return this;
+        }
+
+        public Builder vehicule(Vehicule vehicule) {
+            this.vehicule = vehicule;
+            return this;
+        }
+
+        public Builder dateDebut(LocalDate dateDebut) {
+            this.dateDebut = dateDebut;
+            return this;
+        }
+
+        public Builder dureeJours(int dureeJours) {
+            this.dureeJours = dureeJours;
+            return this;
+        }
+
+        public Builder options(Set<OptionAssurance> options) {
+            this.options = options;
+            return this;
+        }
+
+        public Location build() {
+            return new Location(idLocation, client, vehicule, dateDebut, dureeJours, options);
+        }
+    }
 }

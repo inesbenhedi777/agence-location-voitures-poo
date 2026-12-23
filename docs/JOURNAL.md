@@ -145,3 +145,12 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Solution :** 7 tests : location réussie, véhicule inconnu, véhicule déjà loué, durée invalide, restitution réussie, véhicule non loué, véhicule inconnu à la restitution.
 - **Pourquoi :** le test « durée invalide » prouve qu'une demande erronée ne bloque pas le véhicule (la `Location` est créée avant de marquer le véhicule loué). Le test de restitution prouve que le véhicule redevient louable.
 - **Bonnes pratiques :** un comportement par test, tests indépendants (`@BeforeEach`), chaque exception métier testée.
+
+## Étape 5 : Builder, construction de Location
+
+### Commit 24 : Location.Builder avec tests
+- **Problème :** le constructeur de `Location` a 6 paramètres de types proches (`client`, `vehicule`, `dateDebut`, `dureeJours`...). Il est facile de mélanger l'ordre et il faut toujours passer `Set.of()` quand il n'y a pas d'assurance.
+- **Solution :** une classe interne `Location.Builder` avec une méthode par champ (chaque méthode renvoie le builder, pour enchaîner les appels) et une méthode `build()`. Sans options, la location n'a aucune assurance par défaut.
+- **Pourquoi :** l'appel nomme chaque valeur (`.dureeJours(3)`), on ne peut plus inverser deux paramètres sans le voir. La validation reste dans le constructeur de `Location` : `build()` la déclenche, donc il n'y a qu'un seul endroit où les règles sont écrites.
+- **Coût :** une classe interne de plus (une quarantaine de lignes) pour construire un seul objet.
+- **Bonnes pratiques :** interface fluide (lisibilité), valeur par défaut sûre (aucune assurance), validation centralisée (une seule source de vérité).
