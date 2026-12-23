@@ -118,3 +118,11 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Solution :** `Facturation` crée une `LocationDeBase` avec la politique de la gamme, puis l'enveloppe avec `AssuranceVol`, `AssuranceBrisDeGlace` ou `AssuranceTousRisques` selon les choix de la `Location`. Elle renvoie `facturable.montant()`. Les prix des assurances ne sont plus dans `Facturation`, mais dans chaque classe d'assurance. Un test de plus : Standard 7 jours avec les trois assurances (630). `Main` affiche maintenant deux locations (156 et 546) : c'est la démo de 2 minutes.
 - **Pourquoi :** le refactoring ne change aucun résultat. Les cinq tests de facturation écrits plus tôt le prouvent, et le montant des assurances est maintenant testé en un seul endroit.
 - **Coût / limite restante :** il reste trois `if` dans `Facturation`, car `Location` mémorise toujours trois booléens. Ajouter une assurance demande donc encore de toucher `Location`, `Agence.louer` et `Facturation`. On règle ce point à l'étape 5 : `Location` mémorisera directement la liste des assurances choisies.
+
+## Corrections après la fusion des branches
+### Commit 20 : restituer un vehicule
+- **Problème :** `restituer` était annoncée par le README et appelée par `Main`, mais on a oublié de l'écrire.
+- **Solution :** `restituer(immatriculation)` retire la location en cours, libère le véhicule et la renvoie pour la facturation.
+- **Pourquoi :** si le véhicule est inconnu ou n'est pas loué, on lève une exception avant toute modification (un `remove` sur une clé absente ne change rien), donc l'état reste cohérent.
+- **Coût :** `Agence` ne facture pas : c'est `Facturation` qui calcule le prix, à partir de la location renvoyée.
+- **Bonnes pratiques :** responsabilité unique (`Agence` gère l'état, `Facturation` gère les prix), une exception distincte par cause.

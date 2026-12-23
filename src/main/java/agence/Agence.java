@@ -39,6 +39,17 @@ public class Agence {
         return location;
     }
 
+    public Location restituer(String immatriculation)
+            throws VehiculeIntrouvableException, VehiculeNonLoueException {
+        Vehicule vehicule = trouverVehicule(immatriculation);
+        Location location = locationsEnCours.remove(immatriculation);
+        if (location == null) {
+            throw new VehiculeNonLoueException(immatriculation);
+        }
+        vehicule.marquerDisponible();
+        return location;
+    }
+
     private Vehicule trouverVehicule(String immatriculation) throws VehiculeIntrouvableException {
         Vehicule vehicule = vehicules.get(immatriculation);
         if (vehicule == null) {
