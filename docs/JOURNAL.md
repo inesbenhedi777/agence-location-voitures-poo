@@ -182,3 +182,12 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Pourquoi :** la console attrape `AgenceException` d'un seul coup, mais le code qui veut distinguer une cause (véhicule introuvable, déjà loué...) peut toujours attraper l'exception précise. La classe est abstraite : on ne crée jamais une erreur « générique ».
 - **Coût :** une classe de plus, et un lien d'héritage à connaître.
 - **Bonnes pratiques :** substitution de Liskov (chaque exception peut remplacer sa mère), hiérarchie d'exceptions cohérente, pas de répétition de `catch`.
+
+### Commit 29 : AgenceFacade et Facture
+- **Problème :** pour restituer et facturer, le code appelant doit connaître deux classes (`Agence` puis `Facturation`) et les enchaîner dans le bon ordre. `Main` le faisait à la main, et la console aurait dû le refaire.
+- **Solution :** une Facade `AgenceFacade` offre trois opérations simples (enregistrer, louer, restituer). `restituer` libère le véhicule, demande le prix à `Facturation` et renvoie une `Facture` (la location et le montant).
+- **Pourquoi :** la console ne dépend que d'une classe, et l'enchaînement `restituer` puis `calculerMontant` est écrit une seule fois. La Facade ne contient aucune règle métier : elle délègue. `Agence` et `Facturation` restent indépendantes l'une de l'autre.
+- **Coût :** une couche de plus, avec des méthodes qui se contentent de déléguer. Elle ne doit pas devenir un fourre-tout (on n'y met aucun calcul).
+- **Décision de conception mise à jour :** la classe `Facture` revient (deux champs). Elle permet à la console d'afficher le détail de la facturation sans connaître `Facturation`.
+- **Bonnes pratiques :** SRP (la Facade orchestre, elle ne calcule pas), inversion des dépendances (`Agence` et `Facturation` lui sont données par le constructeur), validation des dépendances (échec si une est absente), objet `Facture` immuable.
+
