@@ -191,3 +191,9 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Décision de conception mise à jour :** la classe `Facture` revient (deux champs). Elle permet à la console d'afficher le détail de la facturation sans connaître `Facturation`.
 - **Bonnes pratiques :** SRP (la Facade orchestre, elle ne calcule pas), inversion des dépendances (`Agence` et `Facturation` lui sont données par le constructeur), validation des dépendances (échec si une est absente), objet `Facture` immuable.
 
+
+### Commit 30 : feat : interface graphique avec Swing
+- **Problème :** l'application ne s'utilisait qu'à travers le code de `Main`, ce qui ne permet pas de montrer facilement les fonctionnalités.
+- **Solution :** une classe `AgenceGUI` en Swing qui affiche la flotte et permet d'ajouter, louer, restituer et facturer un véhicule.
+- **Pourquoi :** Swing est inclus dans le JDK, donc aucune dfeat : interface graphique avec Swingépendance à ajouter. L'interface passe par `AgenceFacade` pour les opérations et par `Facturation` pour les prix, sans modifier les classes existantes.
+- **Coût :** l'interface garde sa propre liste des véhicules et des locations en cours, car `Agence` ne les fournit pas. Les noms et prix des assurances sont répétés dans les libellés. Pas de tests automatiques pour l'interface, et les données sont perdues à la fermeture.
