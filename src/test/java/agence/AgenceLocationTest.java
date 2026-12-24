@@ -179,4 +179,32 @@ class AgenceLocationTest {
         System.out.println("Erreur détectée : véhicule introuvable.");
         System.out.println("RESULTAT : Restitution correctement refusée !");
     }
+
+
+    @Test
+    @DisplayName("toutes les erreurs metier sont des AgenceException")
+    void lesErreursMetierSontDesAgenceException() {
+
+        System.out.println("\n[TEST] VERIFICATION DES EXCEPTIONS METIER");
+
+        // Cas 1 : Restitution d'un véhicule inconnu
+        System.out.println("\nTentative de restitution d'un véhicule inconnu : ZZ-999-ZZ...");
+
+        assertThrows(AgenceException.class,
+                () -> agence.restituer("ZZ-999-ZZ"));
+
+        System.out.println("OK : L'erreur véhicule introuvable est une AgenceException.");
+
+        // Cas 2 : Restitution d'un véhicule qui n'est pas loué
+        System.out.println("\nTentative de restitution d'un véhicule non loué : AB-123-CD...");
+
+        assertThrows(AgenceException.class,
+                () -> agence.restituer("AB-123-CD"));
+
+        System.out.println("OK : L'erreur véhicule non loué est une AgenceException.");
+
+        System.out.println("\nRESULTAT : Toutes les erreurs métier héritent de AgenceException !");
+    }
+
+
 }

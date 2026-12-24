@@ -166,9 +166,19 @@ Pour chaque choix, on explique : le problème rencontré, la solution choisie, p
 - **Problème :** `LocationTest` répétait le constructeur à 6 paramètres dans 7 appels, avec des `null` ou des valeurs en dur difficiles à relire.
 - **Solution :** une méthode d'aide `locationValide()` renvoie un builder déjà rempli avec des valeurs correctes. Chaque test ne modifie que le champ qu'il vérifie (`.dureeJours(0)`, `.client(null)`).
 
-### Commit 30 : constructeur de Location prive
+### Commit 27 : constructeur de Location prive
 - **Problème :** tant que le constructeur est public, rien n'empêche de contourner le Builder, et les deux manières de créer une `Location` coexistent.
 - **Solution :** le constructeur devient `private`. Seul le Builder (classe interne) peut l'appeler.
 - **Pourquoi :** il n'y a plus qu'une seule façon de créer une location, donc une seule façon lisible. Une `Location` reste forcément valide, car la validation est dans ce constructeur.
 - **Coût :** on ne peut plus écrire `new Location(...)` : il faut passer par `Location.builder()`.
 - **Bonnes pratiques :** encapsulation (le constructeur n'est plus exposé), une seule façon de faire les choses, immutabilité conservée (champs `final`).
+
+
+## Étape 6 : Facade et console
+
+### Commit 28 : AgenceException, classe mere des erreurs metier
+- **Problème :** quatre exceptions métier indépendantes. La console devrait écrire quatre `catch` pour afficher un simple message d'erreur.
+- **Solution :** une classe mère abstraite `AgenceException`, dont héritent les quatre exceptions.
+- **Pourquoi :** la console attrape `AgenceException` d'un seul coup, mais le code qui veut distinguer une cause (véhicule introuvable, déjà loué...) peut toujours attraper l'exception précise. La classe est abstraite : on ne crée jamais une erreur « générique ».
+- **Coût :** une classe de plus, et un lien d'héritage à connaître.
+- **Bonnes pratiques :** substitution de Liskov (chaque exception peut remplacer sa mère), hiérarchie d'exceptions cohérente, pas de répétition de `catch`.
